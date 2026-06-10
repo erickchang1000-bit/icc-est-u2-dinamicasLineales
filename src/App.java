@@ -1,4 +1,4 @@
- import java.util.ArrayDeque;
+import java.util.ArrayDeque;
 import java.util.LinkedList;
 import java.util.Queue;
 import java.util.Stack;
@@ -35,6 +35,27 @@ public class App {
         System.out.println("Sale -> " + cliente);
        }
        System.out.println(pila.size());
+
+       // Ejercicio 2
+       System.out.println(esPalindromo("radar"));
+       System.out.println(esPalindromo("computacion"));
+    }
+
+    public static boolean esPalindromo(String texto) {
+
+        ArrayDeque<Character> pila = new ArrayDeque<>();
+
+        for (int i = 0; i < texto.length(); i++) {
+            pila.push(texto.charAt(i));
+        }
+
+        String invertido = "";
+
+        while (!pila.isEmpty()) {
+            invertido += pila.pop();
+        }
+
+        return texto.equals(invertido);
     }
 
     private static void runQueue() {
@@ -57,25 +78,22 @@ public class App {
     }
 
     private static void runLinkList() {
-            LinkedList<String> nombres = new LinkedList<>();
+        LinkedList<String> nombres = new LinkedList<>();
 
-            nombres.add("Juan");
-            nombres.add("Pedro");
-            nombres.add("Maria");
-            nombres.add("Diego");
-            nombres.add("Mateo");
+        nombres.add("Juan");
+        nombres.add("Pedro");
+        nombres.add("Maria");
+        nombres.add("Diego");
+        nombres.add("Mateo");
 
-            //devolver los primeros
-            String primero = nombres.getFirst();
-            System.out.println(primero);
-            System.out.println(nombres.getFirst());
+        String primero = nombres.getFirst();
+        System.out.println(primero);
+        System.out.println(nombres.getFirst());
 
-            //devolver los ultimos
-            System.out.println(nombres.get(4));            
-            System.out.println(nombres.getLast());
-            System.out.println(nombres.get(nombres.size() - 1));
-            System.out.println(nombres.pop());
-            System.out.println(nombres.size());
+        System.out.println(nombres.get(4));
+        System.out.println(nombres.getLast());
+        System.out.println(nombres.get(nombres.size() - 1));
+        System.out.println(nombres.pop());
+        System.out.println(nombres.size());
     }
-
 }
